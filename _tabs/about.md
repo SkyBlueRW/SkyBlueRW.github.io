@@ -30,6 +30,6 @@ I'd genuinely love to hear from you:
 
 - **Email**: [wang.ruitao@outlook.com](mailto:wang.ruitao@outlook.com)
 - **GitHub**: [@SkyBlueRW](https://github.com/SkyBlueRW)
-- **LinkedIn**: [Ruitao (Ray) Wang](https://www.linkedin.com/in/ruitao-ray-wang-155516a4)
+- **LinkedIn**: [Ruitao (Ray) Wang](https://www.linkedin.com/in/ruitaowang-quant)
 
 Thanks for stopping by!
