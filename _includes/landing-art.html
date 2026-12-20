@@ -1,0 +1,34 @@
+{%- comment -%}
+  Line drawings for the home page's "Start here" cards. Usage: include landing-art.html art="llm".
+  Drawn in currentColor, so they follow the accent colour in light and dark mode.
+{%- endcomment -%}
+{%- case include.art -%}
+  {%- when 'llm' -%}
+    <svg viewBox="0 0 300 136" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="40" y="26" width="68" height="20" rx="5"/>
+        <rect x="40" y="58" width="68" height="20" rx="5"/>
+        <rect x="40" y="90" width="68" height="20" rx="5"/>
+        <path d="M50 36 H88 M50 68 H80 M50 100 H92" stroke-opacity="0.45"/>
+        <path d="M108 36 C 132 36, 132 68, 150 68 M108 68 H150 M108 100 C 132 100, 132 68, 150 68"/>
+        <circle cx="172" cy="68" r="22"/>
+        <path d="M194 68 H230 M224 62 L230 68 L224 74"/>
+        <rect x="236" y="54" width="28" height="28" rx="5"/>
+      </g>
+      <circle cx="172" cy="68" r="6" fill="currentColor"/>
+    </svg>
+  {%- when 'pyramid' -%}
+    <svg viewBox="0 0 300 136" aria-hidden="true" focusable="false">
+      <path d="M150 18 L170 43 H130 Z" fill="currentColor" fill-opacity="0.35"/>
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+        <path d="M150 18 L230 118 H70 Z"/>
+        <path d="M130 43 H170 M110 68 H190 M90 93 H210"/>
+      </g>
+    </svg>
+  {%- when 'correlation' -%}
+    <svg viewBox="0 0 300 136" aria-hidden="true" focusable="false">
+      <path d="M30 68 H270" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-dasharray="4 5"/>
+      <path d="M30 40 C 60 34, 80 44, 100 60 S 140 102, 170 100 S 215 92, 235 66 S 255 38, 270 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="270" cy="34" r="3.5" fill="currentColor"/>
+    </svg>
+{%- endcase -%}

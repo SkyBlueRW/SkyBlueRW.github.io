@@ -14,7 +14,7 @@ timezone: America/Toronto
 
 title: Ray's Hub # the main title
 
-tagline: Casual notes on quant finance, asset pricing & the things I'm into # subtitle
+tagline: Quant finance and the AI reshaping it # subtitle
 
 description: >- # used by seo meta and the atom feed
   Ruitao (Ray) Wang's research & learning blog on portfolio construction,
@@ -84,7 +84,7 @@ theme_mode: # [light | dark]
 cdn:
 
 # the avatar on sidebar, support local or CORS resources
-avatar: /assets/img/avatar.svg # placeholder — replace with a real photo (PNG/JPG) when ready
+avatar: # none: the home page (_layouts/home.html) carries the intro
 
 # The URL of the site-wide social preview image used in SEO `og:image` meta tag.
 social_preview_image: # string, local or CORS resources
@@ -124,7 +124,7 @@ pwa:
     deny_paths:
       # - "/example"  # URLs match `<SITE_URL>/example/*` will not be cached by the PWA
 
-paginate: 10
+# paginate: off — the home page is a landing page (_layouts/home.html), not a paged post list
 
 # The base URL of your site
 baseurl: ""
@@ -188,6 +188,7 @@ exclude:
   - docs
   - tools
   - README.md
+  - CLAUDE.md
   - LICENSE
   - purgecss.js
   - "*.config.js"

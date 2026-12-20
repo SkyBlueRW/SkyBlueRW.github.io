@@ -1,0 +1,352 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}',
+  /* site customization: serif headings (font loaded via _data/origin/cors.yml) */
+  $font-family-heading: ('Source Serif 4', Georgia, serif)
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+
+/* ---------------------------------------------------------------------------
+   Site customizations. The lines above are copied from the Chirpy gem's own
+   assets/css/jekyll-theme-chirpy.scss: re-copy them after a major theme upgrade.
+   Colors use Chirpy's theme variables so light and dark mode both work.
+   --------------------------------------------------------------------------- */
+
+/* Palette: teal accent and a dark-teal sidebar, in both light and dark mode.
+   Same selectors as Chirpy's _sass/base/_base.scss so these win by coming later. */
+@mixin light-palette {
+  --link-color: #0f766e;
+  --sidebar-bg: #10303f;
+  --sidebar-border-color: #10303f;
+  --sidebar-muted-color: #c3d4dc;
+  --sidebar-active-color: #ffffff;
+  --sidebar-hover-bg: rgb(255 255 255 / 10%);
+  --sidebar-btn-bg: #1b4152;
+  --sidebar-btn-color: #c3d4dc;
+  --site-title-color: #ffffff;
+  --site-subtitle-color: #b9ccd6;
+}
+
+@mixin dark-palette {
+  --link-color: #6cc5b8;
+  --sidebar-bg: #0f2630;
+  --sidebar-border-color: #0f2630;
+  --sidebar-muted-color: #a9bec7;
+  --sidebar-active-color: #ffffff;
+  --sidebar-hover-bg: rgb(255 255 255 / 8%);
+  --sidebar-btn-bg: #18394a;
+  --sidebar-btn-color: #a9bec7;
+  --site-title-color: #ffffff;
+  --site-subtitle-color: #a9bec7;
+}
+
+:root[data-bs-theme='light'] {
+  @include light-palette;
+}
+
+:root[data-bs-theme='dark'] {
+  @include dark-palette;
+}
+
+:root:not([data-bs-theme]) {
+  @media (prefers-color-scheme: light) {
+    @include light-palette;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    @include dark-palette;
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+}
+
+#sidebar .site-title {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* No avatar configured: hide the empty avatar circle in the sidebar. */
+#sidebar #avatar:not(:has(img)) {
+  display: none;
+}
+
+/* Landing home page (_layouts/home.html): drop the right panel, use the full width. */
+#main-wrapper:has(.landing) {
+  #panel-wrapper {
+    display: none;
+  }
+
+  main,
+  #tail-wrapper {
+    width: 100%;
+  }
+}
+
+.landing {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  max-width: 62rem;
+  padding: 2.5rem 0 1rem;
+
+  a {
+    text-decoration: none;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+}
+
+.landing-kicker {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--link-color);
+}
+
+.landing-title {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 4.5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--heading-color);
+}
+
+.landing-intro {
+  max-width: 40rem;
+  margin: 0 0 1.5rem;
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: var(--text-color);
+}
+
+.landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.landing-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--btn-border-color);
+  border-radius: 0.5rem;
+  font-weight: 600;
+  color: var(--heading-color) !important;
+
+  &:hover {
+    border-color: var(--link-color);
+  }
+}
+
+.landing-btn-primary {
+  border-color: var(--link-color);
+  background: var(--link-color);
+  color: var(--main-bg) !important;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+.landing-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.landing-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+
+  a {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--link-color);
+  }
+}
+
+.landing-featured {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.25rem;
+}
+
+.landing-card,
+.landing-project {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  border: 1px solid var(--btn-border-color);
+  border-radius: 0.875rem;
+  background: var(--card-bg);
+  color: var(--text-color) !important;
+  transition: border-color 0.15s;
+
+  &:hover {
+    border-color: var(--link-color);
+  }
+}
+
+.landing-card {
+  gap: 0;
+  overflow: hidden;
+}
+
+.landing-art {
+  height: 8.5rem;
+  background: color-mix(in srgb, var(--link-color) 7%, var(--card-bg));
+  color: var(--link-color);
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.landing-card-body {
+  display: flex;
+  flex-grow: 1;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.landing-chip {
+  align-self: flex-start;
+  padding: 0.2rem 0.65rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--link-color) 12%, transparent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--link-color);
+}
+
+.landing-card-title {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--heading-color);
+}
+
+.landing-card-text {
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.landing-meta {
+  font-size: 0.85rem;
+  color: var(--text-muted-color);
+}
+
+.landing-card .landing-meta {
+  margin-top: auto;
+}
+
+.landing-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+  gap: 1rem;
+}
+
+.landing-project {
+  padding: 1.1rem 1.25rem;
+}
+
+.landing-project-name {
+  font-family: SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--link-color);
+}
+
+.landing-recent {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1.25rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--btn-border-color);
+    color: var(--text-color);
+
+    &:hover .landing-recent-title {
+      color: var(--link-color);
+    }
+  }
+}
+
+.landing-date {
+  width: 6.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.landing-recent-title {
+  flex: 1 1 18rem;
+  font-weight: 500;
+  color: var(--heading-color);
+}
+
+.landing-topics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.landing-topics-label {
+  margin-right: 0.4rem;
+  font-weight: 600;
+  color: var(--heading-color);
+}
+
+.landing-topic {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--btn-border-color);
+  border-radius: 1.25rem;
+  font-size: 0.9rem;
+  color: var(--text-color) !important;
+
+  span {
+    margin-left: 0.5rem;
+    color: var(--text-muted-color);
+  }
+
+  &:hover {
+    border-color: var(--link-color);
+  }
+}

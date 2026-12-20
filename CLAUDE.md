@@ -37,9 +37,12 @@ A personal Jekyll blog ("Ray's Hub") on quantitative finance — portfolio const
 
 ## Site structure
 
-- `_config.yml` — Chirpy config: site identity, `avatar`, `social.links` (author/copyright), timezone, permalink, `jekyll-archives`. Do not touch the "not recommended to modify" block (kramdown/rouge, collections, sass) without reason.
+- `_config.yml` — Chirpy config: site identity, `social.links` (author/copyright), timezone, permalink, `jekyll-archives`. Do not touch the "not recommended to modify" block (kramdown/rouge, collections, sass) without reason.
 - `_data/contact.yml` — the contact icons at the bottom of the sidebar (github, email, linkedin, rss).
 - `_tabs/` — left-sidebar nav entries; front-matter-only stubs whose `layout`/`icon`/`order` drive the menu. `about.md` is the only one with real content; `categories.md`/`tags.md`/`archives.md` use Chirpy's built-in layouts. **Categories/tags pages are generated automatically** — there are no hand-curated nav pages anymore.
 - `_plugins/posts-lastmod-hook.rb` — sets each post's last-modified date from git history.
-- `assets/img/avatar.svg` — placeholder sidebar avatar (initials). Replace with a real photo and update `avatar:` in `_config.yml`.
-- Layouts/includes/CSS/JS all come from the Chirpy gem (not vendored here), so there are no local `_layouts/` or `_includes/` to edit. To override theme files, copy the specific file from the gem into a same-named local path.
+- **Home page** — `index.html` uses `layout: home`, which is **overridden locally** by `_layouts/home.html`: a landing page (intro, "Start here" posts, projects, recent posts, topics) instead of Chirpy's paged post list, so `paginate` is off. Its copy lives in `_data/home.yml` (hero text, featured posts by URL, featured projects); recent posts and topic counts are generated. No avatar by design (`avatar:` is blank; CSS hides the empty circle).
+- `assets/css/jekyll-theme-chirpy.scss` — local override of the theme's stylesheet entry: the gem's own lines at the top (re-copy them after a major theme upgrade; the `with (...)` block also sets the serif heading font), then the site's look: teal accent + dark-teal sidebar (overrides Chirpy's CSS variables for light and dark mode), serif headings, and the home page's `.landing-*` styles.
+- `_data/origin/cors.yml` — overrides only `webfonts` (Jekyll deep-merges it with the gem's file) to load Source Serif 4 for headings.
+- `_includes/landing-art.html` — the line drawings on the home page's "Start here" cards, picked by `art:` in `_data/home.yml`.
+- Everything else (layouts, includes, CSS, JS) comes from the Chirpy gem, not vendored here. To override a theme file, copy it from the gem into the same path locally — as done for `_layouts/home.html` and the stylesheet above. Chirpy keys behaviour on the layout *name* `home` (page title, active nav item), so override `home` rather than adding a new layout.

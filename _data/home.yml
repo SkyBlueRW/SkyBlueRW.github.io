@@ -1,0 +1,50 @@
+# Home page content, rendered by _layouts/home.html.
+# "Recent writing" and "Browse by topic" are generated from the posts; edit only what's below.
+
+hero:
+  kicker: Ruitao (Ray) Wang · Toronto
+  title: Quant research, and the AI reshaping it.
+  intro: >-
+    I'm a quant researcher working on portfolio construction and asset pricing — and, more and
+    more, on putting LLMs to work in research. I'm also studying CS/AI part-time at Penn. This is
+    where I think out loud.
+  actions:
+    - label: Read the writing
+      url: /archives/
+    - label: Projects
+      url: /projects/
+    - label: About & contact
+      url: /about/
+
+# "Start here" cards: one post per theme. `url` must match the post's permalink (/posts/<slug>/).
+# `art` picks a line drawing from _includes/landing-art.html (llm | pyramid | correlation); omit for none.
+featured:
+  - label: AI & LLMs
+    url: /posts/context-need/
+    art: llm
+    blurb: Grounding LLMs with knowledge, tools and files.
+  - label: Portfolio construction
+    url: /posts/pyramid-optimization/
+    art: pyramid
+    blurb: >-
+      Which construction method to use depends on how far you can trust your forecasts — from
+      risk parity all the way up to mean-variance.
+  - label: Asset pricing
+    url: /posts/bond-stock-correlation/
+    art: correlation
+    blurb: One of the oldest topics in asset allocation, and it keeps coming back for a reason.
+
+# "Open-source tools" cards (the full list lives on the Projects tab).
+projects:
+  - name: knowledge-os
+    url: https://github.com/SkyBlueRW/knowledge-os
+    desc: A seed for a personal knowledge base run by an LLM.
+  - name: PortCon
+    url: https://github.com/SkyBlueRW/PortCon
+    desc: Portfolio construction models and analytical tools.
+  - name: Backtest
+    url: https://github.com/SkyBlueRW/Backtest
+    desc: An event-driven backtesting engine for cross-sectional strategies.
+  - name: VIX
+    url: https://github.com/SkyBlueRW/VIX
+    desc: VIX intuition, numerical methods and a Python implementation.

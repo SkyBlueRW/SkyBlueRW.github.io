@@ -1,0 +1,99 @@
+---
+layout: default
+---
+
+{%- comment -%}
+  Landing home page: hero, featured posts, projects, recent posts, topics.
+  Copy lives in _data/home.yml; styles in assets/css/jekyll-theme-chirpy.scss (.landing-*).
+{%- endcomment -%}
+
+{% assign home = site.data.home %}
+{% assign visible_posts = site.posts | where_exp: 'p', 'p.hidden != true' %}
+
+<div class="landing">
+  <section class="landing-hero">
+    <p class="landing-kicker">{{ home.hero.kicker | escape }}</p>
+    <h1 class="landing-title">{{ home.hero.title | escape }}</h1>
+    <p class="landing-intro">{{ home.hero.intro | escape }}</p>
+    <div class="landing-actions">
+      {% for action in home.hero.actions %}
+        <a class="landing-btn{% if forloop.first %} landing-btn-primary{% endif %}" href="{{ action.url | relative_url }}">
+          {{- action.label | escape -}}
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="landing-section" aria-labelledby="landing-start">
+    <h2 id="landing-start">Start here</h2>
+    <div class="landing-featured">
+      {% for item in home.featured %}
+        {% assign post = visible_posts | where: 'url', item.url | first %}
+        {% if post %}
+          <a class="landing-card" href="{{ post.url | relative_url }}">
+            {% if item.art %}
+              <span class="landing-art">{% include landing-art.html art=item.art %}</span>
+            {% endif %}
+            <span class="landing-card-body">
+              <span class="landing-chip">{{ item.label | escape }}</span>
+              <span class="landing-card-title">{{ post.title }}</span>
+              <span class="landing-card-text">{{ item.blurb | escape }}</span>
+              <span class="landing-meta">{{ post.date | date: '%b %Y' }}</span>
+            </span>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="landing-section" aria-labelledby="landing-projects">
+    <div class="landing-section-head">
+      <h2 id="landing-projects">Open-source tools</h2>
+      <a href="{{ '/projects/' | relative_url }}">All projects →</a>
+    </div>
+    <div class="landing-projects">
+      {% for project in home.projects %}
+        <a class="landing-project" href="{{ project.url }}">
+          <span class="landing-project-name">{{ project.name | escape }}</span>
+          <span class="landing-card-text">{{ project.desc | escape }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="landing-section" aria-labelledby="landing-recent">
+    <div class="landing-section-head">
+      <h2 id="landing-recent">Recent writing</h2>
+      <a href="{{ '/archives/' | relative_url }}">All {{ visible_posts.size }} posts →</a>
+    </div>
+    <ul class="landing-recent">
+      {% for post in visible_posts limit: 5 %}
+        <li>
+          <a href="{{ post.url | relative_url }}">
+            <span class="landing-meta landing-date">{{ post.date | date: '%b %-d, %Y' }}</span>
+            <span class="landing-recent-title">{{ post.title }}</span>
+            <span class="landing-meta">{{ post.categories | first }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="landing-topics" aria-label="Browse by topic">
+    <span class="landing-topics-label">Browse by topic</span>
+    {%- comment -%} Sort categories by post count, largest first. {%- endcomment -%}
+    {% assign topic_keys = '' | split: '' %}
+    {% for category in site.categories %}
+      {% capture key %}{{ category[1].size | plus: 1000 }}::{{ category[0] }}{% endcapture %}
+      {% assign topic_keys = topic_keys | push: key %}
+    {% endfor %}
+    {% assign topic_keys = topic_keys | sort | reverse %}
+    {% for key in topic_keys %}
+      {% assign parts = key | split: '::' %}
+      {% assign count = parts[0] | minus: 1000 %}
+      <a class="landing-topic" href="{{ parts[1] | slugify | url_encode | prepend: '/categories/' | append: '/' | relative_url }}">
+        {{- parts[1] -}}<span>{{ count }}</span>
+      </a>
+    {% endfor %}
+  </section>
+</div>
