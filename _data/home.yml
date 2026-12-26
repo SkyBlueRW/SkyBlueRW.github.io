@@ -36,8 +36,8 @@ featured:
 
 # "Open-source tools" cards (the full list lives on the Projects tab).
 projects:
-  - name: knowledge-os
-    url: https://github.com/SkyBlueRW/knowledge-os
+  - name: my-context-template
+    url: https://github.com/SkyBlueRW/my-context-template
     desc: A seed for a personal knowledge base run by an LLM.
   - name: PortCon
     url: https://github.com/SkyBlueRW/PortCon

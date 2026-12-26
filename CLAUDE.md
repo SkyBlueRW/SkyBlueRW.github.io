@@ -6,6 +6,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A personal Jekyll blog ("Ray's Hub") on quantitative finance — portfolio construction, asset pricing, factor models, statistical methods. Published at https://skybluerw.github.io using the **Chirpy** theme (`jekyll-theme-chirpy`, a Ruby gem). The tone is casual/personal, not an academic journal.
 
+## Before editing
+
+**Pull first** (`git pull`). The owner also edits this repo on GitHub's website, so the local copy can be behind.
+
 ## Build & deploy
 
 - **Theme is a gem** (see `Gemfile`), so you need Ruby **3.x** (Chirpy 7 does not support the system Ruby 2.6). Install via Homebrew/rbenv, then:
