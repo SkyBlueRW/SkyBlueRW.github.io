@@ -38,7 +38,7 @@ featured:
 projects:
   - name: my-context-template
     url: https://github.com/SkyBlueRW/my-context-template
-    desc: A seed for a personal knowledge base run by an LLM.
+    desc: A seed for a context repo your LLM maintains.
   - name: PortCon
     url: https://github.com/SkyBlueRW/PortCon
     desc: Portfolio construction models and analytical tools.

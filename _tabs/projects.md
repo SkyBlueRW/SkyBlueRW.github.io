@@ -10,9 +10,10 @@ LLM workflows I actually use for research. A curated selection below; the rest l
 
 ## LLM & agent tooling
 
-- **[my-context-template](https://github.com/SkyBlueRW/my-context-template)** — a seed for a personal
-  knowledge base run by an LLM: your agent reads the contract, interviews you, and builds your
-  vault in plain Markdown. The setup behind [Context Is All You Give](/posts/context-need/).
+- **[my-context-template](https://github.com/SkyBlueRW/my-context-template)** — a seed for your own
+  context repo: your agent reads the contract, starts from your projects or interviews you, and
+  keeps what a model can't know about you and your work, in plain Markdown. The setup behind
+  [Context Is All You Give](/posts/context-need/).
 
 ## Portfolio construction & optimization
 
