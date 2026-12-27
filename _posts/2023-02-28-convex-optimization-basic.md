@@ -25,7 +25,7 @@ Let's start with some refresh on the most important category (in my limited unde
 
 **What is a convex optimization?** 
 
-In short, convex optimization is the type of optimization in which we minimize a convex function within a convex set. Without loss of generality, a convex optimization can always be formulated as the following problem where the objective function ($$f_0$$) and the constraint function ($$f_i$$ and $$h_i$$) are convex. The two sets of constraint functions ($$f_i$$, $$h_i$$) define a general convex set.
+In short, convex optimization is the type of optimization in which we minimize a convex function within a convex set. Without loss of generality, a convex optimization can always be formulated as the following problem where the objective function ($$f_0$$) and the inequality constraint functions ($$f_i$$) are convex and the equality constraint functions ($$h_i$$) are affine. The two sets of constraint functions ($$f_i$$, $$h_i$$) define a general convex set.
 
 $$
 \begin{aligned}
@@ -57,13 +57,13 @@ $$x_{k+1} = x_{k} - \alpha \triangledown f(x_{k})$$
 Several strategies can improve this basic version of Gradient descent:
 - We can use a **decayed learning rate** to improve the speed of convergence. Essentially to update with larger step size in the initial iterations and to reduce the step size gradually along the iterations for a careful search for the local minimum at later iterations.
 - We can use **Gradient descent with momentum** to hasten the process by smoothing out noise in derivatives and to jump beyond diminishing gradients. Basically, weighted average of derivatives in the last few iterations instead of the derivative of current step is used for the update of the iteration. The accumulation of derivatives from past few iterations can drag us from potential saddle point and speed up the process if there is a clear trend locally.
-- We can further use **RMSprop** to normalize the direction of the derivative. Basically, we scale the derivative along each dimension by respective second moments hence we are moving further for dimensions with smaller historical variation and vice versa. 
+- We can further use **RMSprop** to normalize the direction of the derivative. Basically, we scale the derivative along each dimension by the square root of respective second moments hence we are moving further for dimensions with smaller historical variation and vice versa. 
 
-Adding all 3 modifications together leads to the famous **ADAM** (Adaptive Momentum Gradient descent) algorithm, which is widely used in the fitting of machine learning models.
+Adding the last 2 modifications together leads to the famous **ADAM** (Adaptive Moment Estimation) algorithm, which is widely used in the fitting of machine learning models.
 
 So far with various gradient descent algorithms, we have been exclusively focusing on the first derivatives of the objective function. We are actually searching for minimum via a local linear approximation. It is true that as long as we are dealing with a problem with reasonable convex structure, gradient descent can reliably get the job done, it is not necessarily the most efficient way. Think about the linear approximation we are relying on, to ensure a reasonable local estimate, we will have to restrict us to a relatively small step size because higher derivatives will come into play as the step size gets larger. 
 
-Incorporating second order derivatives (**Newton Method**) can potentially improve the efficiency further. With a second order approximation, the one step update can be as follows, where $$H(x_k)$$ is the Hessian matrix (second order derivatives). The Newton method can significantly improve the optimization efficiency especially when the objective function is curved. While it is important to note that in practice the computation of inverse Hessian matrix can be really expensive when the dimension of the problem is large. There is actually a tradeoff between more vs less in this decision. In real world, technical modifications (**quasi-Newton** method such as **BFGS** optimization, **Newton GC**, etc) are at our disposal to partly reduce the heavy computations required.
+Incorporating second order derivatives (**Newton Method**) can potentially improve the efficiency further. With a second order approximation, the one step update can be as follows, where $$H(x_k)$$ is the Hessian matrix (second order derivatives). The Newton method can significantly improve the optimization efficiency especially when the objective function is curved. While it is important to note that in practice the computation of inverse Hessian matrix can be really expensive when the dimension of the problem is large. There is actually a tradeoff between more vs less in this decision. In real world, technical modifications (**quasi-Newton** method such as **BFGS** optimization, **Newton-CG**, etc) are at our disposal to partly reduce the heavy computations required.
 
 $$x_{k+1} = x_{k} - H(x_k)^{-1} \triangledown f(x_{k})$$
 

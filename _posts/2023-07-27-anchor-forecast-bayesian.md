@@ -42,7 +42,7 @@ One last word before diving into the details. It's definitely possible to expand
 
 The immediate question you might ask (and it is definitely a legit one). You mentioned we are starting from a neutral point in the framework. While you also mentioned the great volatility and ever-changing nature of security return. What should this neutral starting point be? Can we trust any kind of return information to be our neutral start point? Black & Litterman's answer was yes and their choice rests upon the CAPM model. 
 
-According to CAPM, market portfolio is the tangent portfolio containing all the information to price expected return of every security ($$E(r) - r_f=  r_f + \beta(E(r_M) - r_f)$$). By applying a reversed optimization process, we can effortlessly transform the pricing information embedded in the market weights ($$x_M$$) into its implied return ($$\pi$$). 
+According to CAPM, market portfolio is the tangent portfolio containing all the information to price expected return of every security ($$E(r) - r_f = \beta(E(r_M) - r_f)$$). By applying a reversed optimization process, we can effortlessly transform the pricing information embedded in the market weights ($$x_M$$) into its implied return ($$\pi$$). 
 
 $$
 \begin{aligned}
@@ -94,12 +94,13 @@ $$
 0.1
 \end{pmatrix} &=
 \begin{pmatrix}
-1 & 0\\
-0 & 1
+1 & 0 & 0\\
+0 & 1 & 0
 \end{pmatrix}
 \begin{pmatrix}
 \mu_1 \\
-\mu_2
+\mu_2 \\
+\mu_3
 \end{pmatrix} + 
 \begin{pmatrix}
 \epsilon_1 \\
@@ -127,13 +128,12 @@ $$
 \end{pmatrix} + 
 \begin{pmatrix}
 \epsilon_1 \\
-\epsilon_2 \\
-\epsilon_3
+\epsilon_2
 \end{pmatrix}
 \end{aligned}
 $$
 
-Since $$\mu$$ and $$\Omega$$ are the only two source of randomness in the equation. Conditioning on $$\mu$$ allows us to derive a partial likelihood in terms of Q, as demonstrated below:
+Since $$\mu$$ and $$\epsilon$$ are the only two sources of randomness in the equation. Conditioning on $$\mu$$ allows us to derive a partial likelihood in terms of Q, as demonstrated below:
 
 $$
 \begin{aligned}
@@ -151,8 +151,8 @@ With both prior ($$\mu$$) and likelihood ($$Q \mid \mu$$) at our disposal, we ar
 
 $$
 \begin{aligned}
-\mu &\propto exp((\mu - \pi)^T \Sigma_{\pi}^{-1} (\mu - \pi)) \\
-Q|\mu, \Omega &\propto exp((Q - P\mu)^T \Omega^{-1} (Q - P\mu)) \\
+\mu &\propto exp(-\dfrac{1}{2}(\mu - \pi)^T \Sigma_{\pi}^{-1} (\mu - \pi)) \\
+Q|\mu, \Omega &\propto exp(-\dfrac{1}{2}(Q - P\mu)^T \Omega^{-1} (Q - P\mu)) \\
 \end{aligned}
 $$
 
@@ -161,8 +161,8 @@ It takes the standard Bayes formula alongside a few more lines of algebra to der
 $$
 \begin{aligned}
 \mu|Q, \Omega &\propto \mu * Q|\mu, \Omega \\
-\mu|Q, \Omega &\propto exp((\mu - \pi)^T \Sigma_{\pi}^{-1} (\mu - \pi)) * exp((Q - P\mu)^T \Omega^{-1} (Q - P\mu)) \\
-      &\propto exp((\mu - \mu^{\star}) ^T M^{-1}(\mu - \mu^{\star})) \\
+\mu|Q, \Omega &\propto exp(-\dfrac{1}{2}(\mu - \pi)^T \Sigma_{\pi}^{-1} (\mu - \pi)) * exp(-\dfrac{1}{2}(Q - P\mu)^T \Omega^{-1} (Q - P\mu)) \\
+      &\propto exp(-\dfrac{1}{2}(\mu - \mu^{\star}) ^T M^{-1}(\mu - \mu^{\star})) \\
 \mu^{\star} &= ((\Sigma_{\pi})^{-1} + P^T\Omega^{-1}P)^{-1}((\Sigma_{\pi})^{-1} \pi + P^T\Omega^{-1}Q) \\
 M &= ((\Sigma_{\pi})^{-1} + P^T\Omega^{-1}P)^{-1} \\
 &\downarrow \\
@@ -182,7 +182,7 @@ r|Q, \Omega &\sim N(\mu^{\star}, \Sigma + M) \\
 \end{aligned}
 $$
 
-In comparison to the original $$r\|\mu \sim N(\mu, \Sigma_{\pi})$$, we replace the true $$\mu$$ with our refined estimation $$\mu^{\star}$$. Simultaneously, the variance expands to $$\Sigma + M$$ accounting for uncertainty around our forecast on expected return as well. 
+In comparison to the original $$r \mid \mu \sim N(\mu, \Sigma)$$, we replace the true $$\mu$$ with our refined estimation $$\mu^{\star}$$. Simultaneously, the variance expands to $$\Sigma + M$$ accounting for uncertainty around our forecast on expected return as well. 
 
 
 ### Deviate From a Neutral Point! {#dev}
@@ -217,7 +217,7 @@ $$
 
 Another representation that offers intuitive insights can be derived from the shrinkage perspective. The BL estimation $$\mu^{\star}$$ can be decomposed into weighted average of prior mean and the return mean estimation implied from investment views $$P\mu_{view} = Q$$. Though $$\mu_{view}$$ is not uniquely defined in case of partial investment views (P is not invertible in the case), it does not hinder us from using it for further insights.
 
-As illustrated below, the sum of the two weights equals an identity matrix ($$  W_0 + W_{view} = I $$). The BL estimation lies within the range spanned by the prior mean and the mean forecast derived from investment views. It is a shrinkage estimator, which is commonly used statistical technique to trade accuracy with bias.
+As illustrated below, the sum of the two weights equals an identity matrix ($$  W_0 + W_{view} = I $$). The BL estimation lies within the range spanned by the prior mean and the mean forecast derived from investment views. It is a shrinkage estimator, which is commonly used statistical technique to trade bias for lower variance.
 
 $$
 \begin{aligned}
@@ -262,8 +262,8 @@ Even with this anchoring mechanism, we recognize the importance of assessing the
 
 ### Reference {#ref}
   
-  - Black & Litterman (1991): Global Asset Allocation: combining investors views with market equilibrium
-  - Idzorek (2007): A Step-By-Step Guide to Black-Litterman Model: Incorporating user-specified confidence level
+  - Black & Litterman (1991): Asset Allocation: Combining Investor Views with Market Equilibrium
+  - Idzorek (2007): A Step-By-Step Guide to the Black-Litterman Model: Incorporating User-Specified Confidence Levels
   - Kolm & Ritter (2017): On the Bayesian interpretation of Black-Litterman
   - Kolm, Ritter & Simonian (2021): Black-Litterman and Beyond: The Bayesian Paradigm in Investment Management
   - Walters (2007): The Black-Litterman Model in Detail

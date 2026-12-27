@@ -24,7 +24,7 @@ The resulting "Maximum Diversification Frontier" showcases an upward frontier, d
 
 Diversification has long been regarded as a fundamental principle since the advent of modern portfolio theory. The renowned Nobel Prize laureate Harry Markowitz is reported to have said "diversification is the only free lunch" in investing. The prevailing belief is that in a rational market over long term, only non-diversifiable systematic risks (those that covary with stochastic discount factor, consumption...etc) are rewarded with expected returns. Therefore, efficient diversification, which reduces idiosyncratic risk, is considered crucial for enhancing risk-adjusted returns (at least in an unconditional context without additional information).
 
-In line with this concept, Maximum Diversification (MD) is introduced to exploit the imperfect correlations among securities within the investment universe. More formally, MD seeks to maximize the diversification ratio, which is defined as the weighted average volatility over the portfolio volatility. In cases where all securities move in perfect harmony, this ratio can reach a maximum value of 1. 
+In line with this concept, Maximum Diversification (MD) is introduced to exploit the imperfect correlations among securities within the investment universe. More formally, MD seeks to maximize the diversification ratio, which is defined as the weighted average volatility over the portfolio volatility. In cases where all securities move in perfect harmony, this ratio falls to its minimum value of 1. 
 
 $$
 \begin{aligned}
@@ -108,7 +108,7 @@ The covariance matrix in each market is estimated using an exponential weighted 
 
 The final results of all backtests are displayed in the chart at the beginning of the blog post, along with detailed performance presented in the table below. The "MD @ x Risk" represents the MD portfolio optimized at a volatility target of x with Risk Parity and 60/40 portfolio for the same period as contrast. As anticipated, MD proves to be a reasonable solution for strategic asset allocation. I would like to emphasize two key points:
 
-1. The volatility target effectively constrains the volatility of all portfolios close to their respective volatility targets (If we look for 6% of volatility, we get 6% realized volatility). By utilizing only local information during each rebalancing, we are able to manage long-term volatility effectively. This outcome can likely be attributed to the clustering and long-term mean reversion characteristics that are prevalent in volatility.
+1. The volatility target effectively constrains the volatility of all portfolios close to their respective volatility targets (If we look for 6% of volatility, we get roughly 6% to 7% realized volatility). By utilizing only local information during each rebalancing, we are able to manage long-term volatility effectively. This outcome can likely be attributed to the clustering and long-term mean reversion characteristics that are prevalent in volatility.
 
 2. As we increase the volatility target, the final expected return also exhibits a relatively stable growth pattern along with the realized volatility. In my view, this indirectly indicates that risk is being utilized efficiently. Each additional level of risk taken has the potential to yield further rewards.
 

@@ -74,7 +74,7 @@ At the bottom of the pyramid is the scenario where neither return nor risk can b
 
 In practice, the market-weighted portfolio (MWP) is a more common choice (EWP as a backup for case that market value is not clearly defined. e.g. derivative market). MWP is a very interesting portfolio with ascending information layers. For starters, it requires no input estimation and provides the portfolio with the largest capacity and lowest turnover based on the current market value. Additionally, if we are willing to take one step further with assumptions like homogeneous expectations and all wealth in financial market, it is the MSRP portfolio as per CAPM.
 
-For sure those are not assumptions that hold all the time and CAPM is not an empirical success unconditionally. The MWP is still reasonably good in the sense that it is highly investable with huge capacity. The relationship between expected return and market beta suggested by CAPM generally holds in an ambiguous fashion. You might know about [Warren Buffet's famous bet with portfolio managers](https://www.investopedia.com/articles/investing/030916/buffetts-bet-hedge-funds-year-eight-brka-brkb.asp) on whether they could beat the market. The MWP is not easy to beat in practice. There is a whole industry of passive investing around market value weighted portfolios.
+For sure those are not assumptions that hold all the time and CAPM is not an empirical success unconditionally. The MWP is still reasonably good in the sense that it is highly investable with huge capacity. The relationship between expected return and market beta suggested by CAPM generally holds in an ambiguous fashion. You might know about [Warren Buffett's famous bet with portfolio managers](https://www.investopedia.com/articles/investing/030916/buffetts-bet-hedge-funds-year-eight-brka-brkb.asp) on whether they could beat the market. The MWP is not easy to beat in practice. There is a whole industry of passive investing around market value weighted portfolios.
 
 The fact that both EWP ([DeMiguel, Garlappi & Uppal (2009)](https://academic.oup.com/rfs/article-abstract/22/5/1915/1592901)) and MWP are not easy to beat in practice also demonstrated the difficulty in accurately estimating inputs.
 
@@ -84,7 +84,7 @@ It is fortunate that volatility is usually much easier to estimate than other in
 
 One such method is the Risk Weighted Portfolio (RWP), which goes beyond naive diversification in terms of money invested. Instead, it diversifies based on the volatility involved with securities' weights inversely related to their volatility (I.E: $$w_i = \dfrac{\dfrac{1}{\sigma_i}}{\sum_j \dfrac{1}{\sigma_j}}$$). This approach leads to a more risk aware decision compared to the EWP and can help investors benefit from the well-known low-risk anomaly. Securities with low risk tend to have higher expected returns than originally expected due to rationales like institutional constraints. RWP implicitly helps investors to exploit such market anomaly and lead to more efficient risk-taking.
 
-Incorporating correlation estimation moves us higher up the portfolio pyramid and provides a relatively comprehensive disclosure on the risk front. This in turn allows us to leverage a range of sophisticated methods, such as Mean Variance (MVP), risk parity portfolio (RPP), and Maximum diversification portfolio (MDP) to better manage risk and take advantage of the benefit in diversification. Each of these methods has its own unique philosophy and approach, and is justified based on the goals and preferences of the investor.
+Incorporating correlation estimation moves us higher up the portfolio pyramid and provides a relatively comprehensive disclosure on the risk front. This in turn allows us to leverage a range of sophisticated methods, such as Minimum Variance (MVP), risk parity portfolio (RPP), and Maximum diversification portfolio (MDP) to better manage risk and take advantage of the benefit in diversification. Each of these methods has its own unique philosophy and approach, and is justified based on the goals and preferences of the investor.
 
 **Minimum Variance Portfolio (MVP)**
 
@@ -100,7 +100,7 @@ $$
 
 **Risk Parity Portfolio (RPP)**
 
-Risk Parity Portfolio (RPP) is another popular choice that seeks to allocate risk equally among all constituents of a portfolio. It can be applied to risk metrics other than volatility, and can also consider other concepts like macroeconomic scenarios as constituents. The idea behind RPP is to create a diversified portfolio where every constituent contributes equally to the overall risk of the portfolio. This is achieved by setting the weight of each constituent proportional to its contribution to the total portfolio risk.
+Risk Parity Portfolio (RPP) is another popular choice that seeks to allocate risk equally among all constituents of a portfolio. It can be applied to risk metrics other than volatility, and can also consider other concepts like macroeconomic scenarios as constituents. The idea behind RPP is to create a diversified portfolio where every constituent contributes equally to the overall risk of the portfolio. This is achieved by setting the weight of each constituent inversely proportional to its marginal contribution to the total portfolio risk.
 
 $$
 \begin{aligned}
@@ -108,9 +108,9 @@ w_i \dfrac{\partial \sigma}{\partial w_i} &= w_j \dfrac{\partial \sigma}{\partia
 \end{aligned}
 $$
 
-When all constituents have the same ratio of excess return over its risk contribution, RPP becomes return risk efficient (MSRP), making it actually a good starting point for asset allocation. As from a long-run equilibrium perspective the ratio of return to systematic risk is expected to be relatively stable across different asset classes, avoiding arbitrages on one or some becoming dominant over others. Empirically RPP did perform well in the low-interest-rate environment of the last few decades. When coupled with leverage, RPP delivered reasonable return with a high sharpe ratio historically. 
+When all constituents have the same ratio of excess return over its marginal risk contribution, RPP becomes return risk efficient (MSRP), making it actually a good starting point for asset allocation. As from a long-run equilibrium perspective the ratio of return to systematic risk is expected to be relatively stable across different asset classes, avoiding arbitrages on one or some becoming dominant over others. Empirically RPP did perform well in the low-interest-rate environment of the last few decades. When coupled with leverage, RPP delivered reasonable return with a high sharpe ratio historically. 
 
-However, in its nature, RPP is sensitive to volatility (whether it originates from reality or estimation error). That will become a problem if gap in volatility between equity and fixed income is huge as RPP is overly concentrated in low risk assets. Take the Chinese financial market as an example, the historical realized volatility of equity and treasury are around 30% and 5% respectively. A typical RPP in the case would generally lead to a portfolio with more than 95% of weight in treasury, an extremely conservative portfolio that does not fit most investors' objective.
+However, in its nature, RPP is sensitive to volatility (whether it originates from reality or estimation error). That will become a problem if gap in volatility between equity and fixed income is huge as RPP is overly concentrated in low risk assets. Take the Chinese financial market as an example, the historical realized volatility of equity and treasury are around 30% and 5% respectively. A typical RPP in the case would generally lead to a portfolio with the great majority of its weight in treasury, an extremely conservative portfolio that does not fit most investors' objective.
 
 The difference in volatility is much more balanced in the Developed Market. While still, RPP generally leads to a portfolio that comes with high sharpe ratio but low risk profile. It requires high leverage to achieve the desired level of risk and return. Those leverage can be hard to achieve or bring further risk and cost in marking to market. There are quite some research calling into question the good historical performance of RPP from perspectives of interest rate environment, future information, cost and so on.
 
@@ -125,7 +125,7 @@ $$
 
 **Maximum Diversification Portfolio (MDP)**
 
-Last but not least, we have the maximum diversification portfolio (MDP) that maximizes the diversification ratio ($$\dfrac{\sum_i \sigma_i}{\sigma}$$). It is a direct implementation of the concept that "diversification is the only free lunch in finance".
+Last but not least, we have the maximum diversification portfolio (MDP) that maximizes the diversification ratio ($$\dfrac{\sum_i w_i \sigma_i}{\sigma}$$). It is a direct implementation of the concept that "diversification is the only free lunch in finance".
 
 Taking its marginal condition, it is clear that MDP is equivalent to MSRP when the sharpe ratio of all constituents align, which is something that can be expected every once in a while.
 
@@ -143,8 +143,8 @@ Furthermore, the marginal condition where each side of the equation is scaled by
 ### Reference
 - Hallerbach (2015): Advances in Portfolio Risk Control
 - Qian (2006): On the Financial Interpretation of Risk Contribution: Risk Budgets do add up
-- Choueifaty (2008): Toward Maximum Diversification
-- Haesen, Hallerbach & Markwat (2017): Enhancing Risk Parity by Including Views
+- Choueifaty & Coignard (2008): Toward Maximum Diversification
+- Haesen, Hallerbach, Markwat & Molenaar (2017): Enhancing Risk Parity by Including Views
 - DeMiguel, Garlappi & Uppal (2009): Optimal Versus Naive Diversification: How Inefficient is the 1/N Portfolio Strategy?
 
 

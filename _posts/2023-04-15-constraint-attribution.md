@@ -79,7 +79,7 @@ Yes it does make sense in the context of portfolio construction. As we examine t
 
 **Xu**
 
-The first component $$X_u$$ is the solution to the most basic MVO without any constraints. It is actually the mean variance efficient portfolio given accurate estimate of return and risk. 
+The first component $$x_u$$ is the solution to the most basic MVO without any constraints. It is actually the mean variance efficient portfolio given accurate estimate of return and risk. 
 
 $$
 \begin{aligned}
@@ -124,14 +124,14 @@ $$
 
 Due to another necessary optimal condition of [complementary slackness](https://en.wikipedia.org/wiki/Karush%E2%80%93Kuhn%E2%80%93Tucker_conditions), the shadow cost of an unbinding constraint is always 0 hence overlay portfolio is non-zero only when corresponding constraint is binding. This is consistent with economic intuition as unbinding constraints do not impact the original portfolio.
 
-For linear constraints, the overlay portfolio ($$x_i$$) has a further economic interpretation as **shadow price weighted characteristic portfolios**. $$A_i$$ represents the i-th linear constraint and the i-th column of matrix A, which can be any security characteristic: factor exposure, industry membership, etc.
+For linear constraints, the overlay portfolio ($$x_i$$) has a further economic interpretation as **shadow price weighted characteristic portfolios**. $$A_i$$ represents the i-th linear constraint and the i-th row of matrix A, which can be any security characteristic: factor exposure, industry membership, etc.
 
 $$
 \begin{aligned}
 g(x) &= Ax <= 0 \\
 &\Updownarrow \\ 	
 x_i &= - \pi_i  \frac{1}{\lambda} Q^{-1}\bigtriangledown g_i(x^{\star}) \\
-&= \pi_i \dfrac{1}{\lambda} Q^{-1}A_i
+&= -\pi_i \dfrac{1}{\lambda} Q^{-1}A_i
 \end{aligned}
 $$ 
 
@@ -167,4 +167,4 @@ Similarly, this decomposition can provide insights into other areas, such as how
 - Scherer & Xu (2007): The Impact of Constraints on Value-Added
 - Bender, Lee & Stefek (2009): Decomposing the Impact of Portfolio Constraints
 - Stubbs & Vandenbussche (2010): Constraint Attribution
-- Kolm, Tutuncu & Fabozzi (2013): 60 Years of Portfolio Optimization: Practical Challenges and current trends
+- Kolm, Tutuncu & Fabozzi (2014): 60 Years of Portfolio Optimization: Practical Challenges and current trends

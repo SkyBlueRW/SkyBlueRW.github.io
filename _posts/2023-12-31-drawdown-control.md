@@ -28,23 +28,23 @@ $$
 \begin{aligned}
 \mathop{Max}_{X_t} &
 \lim_{T\to \infty} \dfrac{1}{(1-A)T}\ln E[(1-A)U(W_T)] \\
-& P[W_t \geq \alpha e^{rt}\mathop{Max}_{0\leq s\leq t}(W^{\pi}_s e^{-rs}), 0\leq t\leq \infty] = 1 
+& P[W_t \geq \alpha e^{rt}\mathop{Max}_{0\leq s\leq t}(W_s e^{-rs}), 0\leq t< \infty] = 1 
 \end{aligned}
 $$
 
-This portfolio optimization problem, with its time dynamics, probabilistic expressions, and expectations, is undoubtedly challenging. Fortunately, we stand on the shoulders of the giants :). Grossman & Zhou (1993) and Cvitanic & Karatzas (1994) solved the problem and derived the optimal holding in risky asset analytically.
+This portfolio optimization problem, with its time dynamics, probabilistic expressions, and expectations, is undoubtedly challenging. Fortunately, we stand on the shoulders of the giants :). Grossman & Zhou (1993) and Cvitanic & Karatzas (1995) solved the problem and derived the optimal holding in risky asset analytically.
 
 $$
 \begin{aligned}
 X_t &= \dfrac{\mu}{\sigma^2} \dfrac{1}{(1 - \alpha)A + \alpha} (W_t - \alpha M_t) \\
     &= \dfrac{\mu}{\sigma^2} \dfrac{1}{(1 - \alpha)A + \alpha} (1 - \alpha\dfrac{M_t}{W_t})W_t \\
-M_t & = e^{rt}\mathop{Max}_{0\leq s\leq t}(W^{\pi}_s e^{-rs})
+M_t & = e^{rt}\mathop{Max}_{0\leq s\leq t}(W_s e^{-rs})
 \end{aligned}
 $$
 
-Despite the lengthy derivation, the optimal holding derived is quite intuitive, resembling the Constant Proportion Portfolio Insurance (CPPI) type. By investing a constant proportion $$\dfrac{\mu}{\sigma^2} \dfrac{1}{(1 - \alpha)A + \alpha}$$ of the maximum acceptable loss (difference between current wealth and lowest acceptable wealth level defined by prior peak $$W_t - \alpha M_t$$) in the risky assets, we can maximize expected power utility growth while restricting maximum drawdown below ($$1 - \alpha$$) almost surely. 
+Here $$\mu$$ is the expected return of the risky asset in excess of r, and $$\sigma$$ is its volatility. Despite the lengthy derivation, the optimal holding derived is quite intuitive, resembling the Constant Proportion Portfolio Insurance (CPPI) type. By investing a constant proportion $$\dfrac{\mu}{\sigma^2} \dfrac{1}{(1 - \alpha)A + \alpha}$$ of the maximum acceptable loss (difference between current wealth and lowest acceptable wealth level defined by prior peak $$W_t - \alpha M_t$$) in the risky assets, we can maximize expected power utility growth while restricting maximum drawdown below ($$1 - \alpha$$) almost surely. 
 
-Obviously, this downside protection comes at the cost of a lower rate of wealth accumulation. As we raise the maximum drawdown threshold from 0 to $$1 - \alpha$$, the expected log utility growth is scaled by $$1 - (1 + \dfrac{1-\alpha}{\alpha}A)^{-1}$$
+Obviously, this downside protection comes at the cost of a lower rate of wealth accumulation. As we tighten the maximum acceptable drawdown from 100% (no constraint) to $$1 - \alpha$$, the expected log utility growth is scaled by $$1 - (1 + \dfrac{1-\alpha}{\alpha}A)^{-1}$$
 
 This holding aligns with our intuitive understanding of relevant factors in drawdown control: a larger 'safe cushion' above the threshold ($$W_t - \alpha M_t$$), enhanced expected performance of the risky asset ($$\dfrac{\mu}{\sigma^2}$$), lower risk aversion (A) and a higher acceptable maximum drawdown level ($$1 - \alpha$$) justify a more substantial allocation to the risky asset. It's crucial to note that the optimality of this risky asset holding persists even in the case of deterministically changing parameters of $$\mu$$ and $$\sigma$$. In such cases, the proportion would dynamically adjust with changes in $$\mu$$ and $$\sigma$$, allowing for much more flexible applications.
 
@@ -52,7 +52,7 @@ This holding aligns with our intuitive understanding of relevant factors in draw
 
 This optimal holding can be further tailored to suit various other use cases in drawdown management.
 
-Firstly, it can be extended to the scenario of drawdown defined by an absolute amount of wealth. In situations where investors aim to retain at least K dollars instead of some percentage of the previous peak, the optimal holding can be modified slightly to account for the change. Essentially it is equivalent to replacing the constraint on floor from the stochastic $$M_t$$ to a constant K, leading to the safe cushion change from $$W_t - \alpha M_t$$ to $$W_t - K$$ and risk aversion adjustment from $$(1 - \alpha)A + \alpha$$ to $$A$$.
+Firstly, it can be extended to the scenario of drawdown defined by an absolute amount of wealth. In situations where investors aim to retain at least K dollars instead of some percentage of the previous peak, the optimal holding can be modified slightly to account for the change. Essentially it is equivalent to replacing the constraint on floor from the stochastic $$\alpha M_t$$ to a constant K, leading to the safe cushion change from $$W_t - \alpha M_t$$ to $$W_t - K$$ and risk aversion adjustment from $$(1 - \alpha)A + \alpha$$ to $$A$$.
 
 $$
 \begin{aligned}
@@ -60,11 +60,11 @@ Y_t &= \dfrac{\mu}{\sigma^2} \dfrac{1}{A} (W_t - K) \\
 \end{aligned}
 $$
 
-Additionally, it can also be extended to a scenario with multiple risky assets, as explored by Cvitanic & Karatzas (1994). Such expansion provides the flexibility to choose the granularity of risky asset classification. For example, one can allocate funds within equities and treasury bond or more specifically within large-cap equity, small-cap equity, government bonds, credit bonds, and money market instruments - all under the same framework with a constraint on drawdown. Such flexibility would be quite helpful especially when our judgment may cover partially on the investment universe.
+Additionally, it can also be extended to a scenario with multiple risky assets, as explored by Cvitanic & Karatzas (1995). Such expansion provides the flexibility to choose the granularity of risky asset classification. For example, one can allocate funds within equities and treasury bond or more specifically within large-cap equity, small-cap equity, government bonds, credit bonds, and money market instruments - all under the same framework with a constraint on drawdown. Such flexibility would be quite helpful especially when our judgment may cover partially on the investment universe.
 
 $$
 \begin{aligned}
-X_t = \mu {(\sigma^{-1})}^2 \dfrac{1}{(1 - \alpha)A} (W_t - \alpha M_t) 1 \\
+X_t = (\sigma\sigma^{\top})^{-1}\mu \dfrac{1}{(1 - \alpha)A + \alpha} (W_t - \alpha M_t) \\
 \end{aligned}
 $$
 
@@ -85,7 +85,7 @@ The immediate question arises: how frequently should we rebalance, and what magn
 
 To aid in decision-making on this tradeoff, insights from the perspective of contingent claims can be valuable. One may already notice the similarities and links between this dynamic holding on risky asset and an option instrument on the same. It turns out that, entering into a call option with payoff of loss in excess of the maximum drawdown threshold ($$\max(\text{realized MDD} - \text{MDD threshold}, 0)$$) provides similar protection against a predefined maximum drawdown threshold, albeit without considering the reward side. Such a contingent claim is an exotic option with abundant analytical tools available out there.
 
-For instance, Vercer (2006) conducted simulations on the delta exposure of this option across various maximum drawdown (MDD) and current realized drawdown (drawdown) scenarios. Considering that a delta hedging portfolio of underlying can replicate this option that provides drawdown protection, delta is actually an indicator of risk exposure to maximum drawdown - independent of risk aversions and estimations of expected returns.
+For instance, Vecer (2006) conducted simulations on the delta exposure of this option across various maximum drawdown (MDD) and current realized drawdown (drawdown) scenarios. Considering that a delta hedging portfolio of underlying can replicate this option that provides drawdown protection, delta is actually an indicator of risk exposure to maximum drawdown - independent of risk aversions and estimations of expected returns.
 
 ![Delta of the call on maximum drawdown](https://raw.githubusercontent.com/SkyBlueRW/SkyBlueRW.github.io/main/_posts/asset/mdd_call_delta.png)
 
@@ -101,7 +101,7 @@ Opting for the same parameters in both steps of the portfolio construction proce
 
 ### Reference {#ref}
 - Grossman & Zhou (1993): Optimal Investment Strategies For Controlling Drawdowns
-- Cvitanic & Karatzas (1994): On Portfolio Optimization Under "Drawdown" Constraints
+- Cvitanic & Karatzas (1995): On Portfolio Optimization Under "Drawdown" Constraints
 - Vecer (2006): Maximum Drawdown and Directional Trading
 - Busseti, Ryu & Boyd (2016): Risk-Constrained Kelly Gambling
 

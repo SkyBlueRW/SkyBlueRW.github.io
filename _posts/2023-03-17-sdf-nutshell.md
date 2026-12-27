@@ -8,7 +8,7 @@ math: true
 
 ### Introduction {#introduction}
 
-It all starts with $$P_t = E_t(m_{t+1}x_{t+1})$$! 
+It all starts with $$p_t = E_t(m_{t+1}x_{t+1})$$! 
 
 At the heart of many interesting topics in finance such as factor pricing models, market anomalies, return prediction, time variant risk premium, etc. lies this fundamental asset pricing formula. 
 
@@ -23,11 +23,11 @@ There are actually several ways to get to the asset pricing formula. I will begi
 
 In its most general form, **Law of One Price** (LOOP later in the blog) guarantees the pricing formula. As long as portfolios with the same payoff have the same price, there exists such a random variable of stochastic discount factor that prices all payoffs. 
 
-To gain some intuition, let's switch to the state space view of random variable. Remember that up to time t, the payoff $$x_{t+1}$$ of a security is a random variable with different potential realizations in future scenarios. We can express it explicitly in state space with a vector $$x = [x^{1},...x^{i}...x^{k}]$$, where each element in the vector represents a possible realized payoff in the corresponding scenario. Here we assume finite (k) number of scenarios while all of this can extend to the continuous world as well(Riez Theorem).
+To gain some intuition, let's switch to the state space view of random variable. Remember that up to time t, the payoff $$x_{t+1}$$ of a security is a random variable with different potential realizations in future scenarios. We can express it explicitly in state space with a vector $$x = [x^{1},...x^{i}...x^{k}]$$, where each element in the vector represents a possible realized payoff in the corresponding scenario. Here we assume finite (k) number of scenarios while all of this can extend to the continuous world as well (Riesz representation theorem).
 
-Stacking all securities (1...n) in the market at time t, we get a matrix $$X = [x_1, ... , x_n]^T$$ (rank(X) = K <= n), whose row space is the payoff space for time t+1. Any payoffs available in the market lie in this row space. We can put LOOP in the same context as well: any two portfolios $$w_1$$ and $$w_2$$ with same payoff at t+1 ($$Xw_1 = Xw_2$$) should have the same price at time t ($$Pw_1 = Pw_2$$). 
+Stacking all securities (1...n) in the market at time t, we get a matrix $$X = [x_1, ... , x_n]^T$$ (rank(X) = k <= n), whose row space is the payoff space for time t+1. Any payoffs available in the market lie in this row space. We can put LOOP in the same context as well: any two portfolios $$w_1$$ and $$w_2$$ with same payoff at t+1 ($$X^Tw_1 = X^Tw_2$$) should have the same price at time t ($$P^Tw_1 = P^Tw_2$$). 
 
-It's equivalent to saying that $$X(w_1 - w_2) = 0$$ leads to $$p (w_1 - w_2)$$ for any two portfolios $$w_1$$ and $$w_2$$. With a bit of linear algebra we know that price p has to be a member of the payoff space for such condition to hold. Hence there exists a vector $$q = (XX^T)^{-1}XP$$ such that $$P = Xq$$. Random variable q is all we need to price any securities in the market. We link the price at time t ($$p$$) and payoff at time t+1 ($$X$$) with a vector ($$q \in Row(X)$$) in the state space.
+It's equivalent to saying that $$X^T(w_1 - w_2) = 0$$ leads to $$P^T(w_1 - w_2) = 0$$ for any two portfolios $$w_1$$ and $$w_2$$. With a bit of linear algebra we know that price P has to lie in the column space of X for such condition to hold. Hence there exists a vector $$q = (X^TX)^{-1}X^TP$$ such that $$P = Xq$$. Random variable q is all we need to price any securities in the market. We link the price at time t ($$p$$) and payoff at time t+1 ($$X$$) with a vector ($$q \in Row(X)$$) in the state space.
 
 Technically, q is still not the stochastic discount factor m we have in the pricing formula. A few modifications are required to bring in the expectation calculation. We can continue the reasoning with an arbitrary probability measure $$\pi$$. Let's look into one security (one row of the $$P = Xq$$).
 
@@ -102,20 +102,20 @@ We can also obtain a **portfolio perspective** via the Sharpe ratio bound. The p
 
 $$
 \begin{aligned}
-E(R^{i}) - R^{f} &= -R^{f}cov(m, R^{i}R)\\
+E(R^{i}) - R^{f} &= -R^{f}cov(m, R^{i})\\
 \dfrac{E(R^{i}) - R^{f}}{\sigma(R^{i})} &= -corr(m, R^{i}) \dfrac{\sigma(m)}{E(m)} \\
 |\dfrac{E(R^{i}) - R^{f}}{\sigma(R^{i})}| &\le \dfrac{\sigma(m)}{E(m)}
 \end{aligned}
 $$
 
-Last but not least, in a complete market free of arbitrage opportunities, SDF is also equivalent to the unique **Risk Free Probability Measure**, where $$\pi^{\star} = \dfrac{m \pi}{E(m)}$$. Hence we extend the pricing formula to financial derivatives as well. 
+Last but not least, in a complete market free of arbitrage opportunities, SDF is also equivalent to the unique **Risk Neutral Probability Measure**, where $$\pi^{\star} = \dfrac{m \pi}{E(m)}$$. Hence we extend the pricing formula to financial derivatives as well. 
 
 $$
 \begin{aligned}
 p &= Xq \\
 p_j &= \sum_{i}^k x_j^{i} q^{i} \\
 &= \sum_{i}^k x_j^{i} \dfrac{q^{i}}{\pi^{i}} \pi^{i}\\
-&= E^{\pi^{\star}}(x_j)
+&= \dfrac{1}{R^{f}} E^{\pi^{\star}}(x_j)
 \end{aligned}
 $$
 
@@ -139,14 +139,14 @@ $$
 
 The theory of asset pricing encompasses a wide range of models, each with its own set of assumptions and perspectives. These models often begin with one or multiple types of market participants, such as consumers, business operators, and institutional investors, whose preferences and actions determine security returns through the maximization of their utilities. However,  these types of structural models are complex and beyond the scope of this post. Instead, I will touch upon one widely used **reduced-form model: the multi factor model**.
 
-SDF is not observable nor easy to proxy hence hard to use directly. One natural response is to use a linear factor model to approximate it with observable factors ($$F$$). This approach leads to the most widely used category of models: the multi factor model.
+SDF is not observable nor easy to proxy hence hard to use directly. One natural response is to use a linear factor model to approximate it with observable factors ($$f$$). This approach leads to the most widely used category of models: the multi factor model.
 
 
-By assuming a linear approximation of SDF, we implicitly assume a multi factor model with $$\lambda$$ as risk premium.
+By assuming a linear approximation of SDF, we implicitly assume a multi factor model with $$\lambda$$ as risk premium (factors demeaned, $$E(f) = 0$$).
 
 $$
 \begin{aligned}
-m &= a + b^T F \\
+m &= a + b^T f \\
 E(R^{i}) &= \gamma + \beta^T \lambda \\
 \beta &= E(ff^T)^{-1}E(fR^{i})
 \end{aligned}
@@ -157,11 +157,11 @@ The intercept $$\gamma$$ and the risk premium $$\lambda$$ can be obtained throug
 $$
 \begin{aligned}
 \gamma &= \dfrac{1}{E(m)} =R^{f} = \dfrac{1}{a}\\
-\lambda &= -\gamma E(mF)= -\dfrac{ff^T}{a}b
+\lambda &= -\gamma E(mf)= -\dfrac{E(ff^T)}{a}b
 \end{aligned}
 $$
 
-While factors with clear economic interpretations are usually preferred for robust performance, any type of factors, including macro, fundamental, or statistical factors, can be used in the multi-factor model. Examples of widely used multi-factor models include Fama-Frensh 3/5 factor models and Hou-Xue-Zhang q factor models in academia, as well as Barra equity risk models and Northfield equity risk model in the industry.
+While factors with clear economic interpretations are usually preferred for robust performance, any type of factors, including macro, fundamental, or statistical factors, can be used in the multi-factor model. Examples of widely used multi-factor models include Fama-French 3/5 factor models and Hou-Xue-Zhang q factor models in academia, as well as Barra equity risk models and Northfield equity risk model in the industry.
 
 It's worth noting that most of these models rely on factor mimicking portfolios, which are projections of the factor on the return space and carry all relevant pricing information. This makes them easier to measure and estimate. As the risk premium associated can be represented with expected return directly:
 

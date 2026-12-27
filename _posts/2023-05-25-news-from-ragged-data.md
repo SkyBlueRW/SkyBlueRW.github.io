@@ -48,7 +48,7 @@ y_t &= \mu + \Lambda f_t + \epsilon_t \\
 f_t &= A_1 f_{t-1} + ... + A_p f_{t-p} + u_t \\ 
 \epsilon_{i,t} &= \alpha_i \epsilon_{i, t-1} + ... + e_{i,t} \\ 
 u_t &\sim N(0, Q) \\
-e_{i, t} &\sim N(0, I)
+e_{i, t} &\sim N(0, \sigma_i^2)
 \end{aligned}
 $$
 
@@ -91,12 +91,14 @@ Mariano and Murasawa (2003) introduced the following linking function as one way
 
 $$
 \begin{aligned}
-log(\dfrac{GDP_{t-2} + GDP_{t-1} + GDP_t}{GDP_{t-5} + GDP_{t-4} + GDP_{t-3}}) &\approx  log(\dfrac{GDP_t}{GDP_{t-1}} (\dfrac{GDP_t-1}{GDP_{t-2}})^2 (\dfrac{GDP_t-2}{GDP_{t-3}})^3 (\dfrac{GDP_t-3}{GDP_{t-4}})^2 \dfrac{GDP_4}{GDP_{t-5}}) \\
+log(\dfrac{GDP_{t-2} + GDP_{t-1} + GDP_t}{GDP_{t-5} + GDP_{t-4} + GDP_{t-3}}) &\approx  log(\dfrac{GDP_t}{GDP_{t-1}} (\dfrac{GDP_{t-1}}{GDP_{t-2}})^2 (\dfrac{GDP_{t-2}}{GDP_{t-3}})^3 (\dfrac{GDP_{t-3}}{GDP_{t-4}})^2 \dfrac{GDP_{t-4}}{GDP_{t-5}}) \\
 &= log(\dfrac{GDP_t * GDP_{t-1} * GDP_{t-2}}{GDP_{t-3} * GDP_{t-4} * GDP_{t-5}})\\
 &\downarrow \\
 x_t^{Q} &\approx x_{t}^M + 2x_{t-1}^M + 3x_{t-2}^M + 2x_{t-3}^M + x_{t-4}^M
 \end{aligned}
 $$
+
+Strictly, the right-hand side carries a factor of $$\dfrac{1}{3}$$, which comes from approximating the arithmetic mean of the three monthly levels by their geometric mean. It is dropped here to keep the notation light: it only rescales $$\mu_Q$$, $$\Lambda_Q$$ and $$\epsilon^Q$$ by a constant.
 
 Assuming the MOM GDP growth $$x_t^M$$ follows the same factor model structure as other monthly indicators, we can model $$x_t^Q$$ with lagged latent factors without messing around the relationship between QOQ growth and MOM growth.
 
@@ -104,7 +106,7 @@ $$
 \begin{aligned}
 x_t^M &= \mu_Q + \Lambda_Q f_t + \epsilon_t^Q \\ 
 &\downarrow \\ 
-x_t^Q &= 9 \mu_Q + \Lambda_Q f_{t} + 2\Lambda_Q f_{t-1} + \Lambda_Q f_{t-2} + \Lambda_Q f_{t-3} + \Lambda_Q f_{t-4} + \epsilon_{t}^Q + 2\epsilon_{t-1}^Q + 3\epsilon_{t-2}^Q + 2\epsilon_{t-3}^Q + \epsilon_{t-4}^Q 
+x_t^Q &= 9 \mu_Q + \Lambda_Q f_{t} + 2\Lambda_Q f_{t-1} + 3\Lambda_Q f_{t-2} + 2\Lambda_Q f_{t-3} + \Lambda_Q f_{t-4} + \epsilon_{t}^Q + 2\epsilon_{t-1}^Q + 3\epsilon_{t-2}^Q + 2\epsilon_{t-3}^Q + \epsilon_{t-4}^Q 
 \end{aligned}
 $$
 
@@ -116,7 +118,7 @@ $$
   x_t^Q
 \end{bmatrix} = \begin{bmatrix}
   \mu \\
-  \mu_Q
+  9\mu_Q
 \end{bmatrix} +  \begin{bmatrix}
   \Lambda &0 &0 &0 &0 &I_n &0 &0 &0 &0 &0 \\
   \Lambda_Q &2\Lambda_Q &3\Lambda_Q &2\Lambda_Q &\Lambda_Q &0 &1 &2 &3 &2 &1
@@ -203,7 +205,7 @@ $$
 However, in case where $$y_t$$ contains missing value as is in our modeling, a full estimation of $$E_j(y_t f_t^{'} \mid \Omega_{t_i})$$ is no longer feasible. To address this, a design matrix $$w_t$$ is introduced to update parameters based on selective $$y_t$$, where $$w_t$$ is a diagonal matrix with zeros on the diagonal for missing indicators. Each column of the loading matrix can be updated in case of missing values as follows:
 
 $$
-vec(\Lambda(j+1)) = (\sum_{t=1}^{t_i}E_j(f_t f_t^{'}|\Omega_{t_i})\bigotimes w_t)^{-1} vec((\sum_{t=1}^{t_i}E_j(y_t f_t^{'}|\Omega_{t_i})))
+vec(\Lambda(j+1)) = (\sum_{t=1}^{t_i}E_j(f_t f_t^{'}|\Omega_{t_i})\bigotimes w_t)^{-1} vec(\sum_{t=1}^{t_i} w_t y_t E_j(f_t^{'}|\Omega_{t_i}))
 $$
 
 ### The Practical Aspect {#news}
@@ -223,7 +225,7 @@ E[y_{i,t}|\Omega_{v+1}] &= E[y_{i,t}|\Omega_v] + E[y_{i,t}|I_{v+1}] \\
 I_{v+1, j} &= y_{j, T_{j, v+1}} - E[y_{j, T_{j, v+1}} | \Omega_v] \\
 E[y_t|I_{v+1}] &= E[y_t I_{v+1}^T]{E[I_{v+1} I_{v+1}^T]}^{-1} I_{v+1} \\
 &\downarrow  Gaussian\\
-E[y_t|I_{v+1}] &= \sum_{j \in J_{v+1}} b_{j,t,v+1}(x_{j, T_{j,v+1}} - E[y_j,T_{j, v+1}|\Omega_v]) \\ 
+E[y_t|I_{v+1}] &= \sum_{j \in J_{v+1}} b_{j,t,v+1}(y_{j, T_{j,v+1}} - E[y_{j,T_{j, v+1}}|\Omega_v]) \\ 
 \end{aligned}
 $$
 
@@ -261,4 +263,5 @@ The possibilities are abundant but fall beyond the scope of our current discussi
 - Banbura, Giannone & Reichlin (2010): Nowcasting
 - Banbura & Modugno (2010): Maximum Likelihood Estimation of Factor Models on Datasets with Arbitrary Pattern of Missing Data
 - Bok, Caratelli, Giannone, Sbordone & Tambalotti (2018): Macroeconomic Nowcasting and Forecasting with Big Data
+- Mariano & Murasawa (2003): A New Coincident Index of Business Cycles Based on Monthly and Quarterly Series
 - Chad Fulton's Blog: [Large dynamic factor models, forecasting, and nowcasting](https://www.chadfulton.com/topics/statespace_large_dynamic_factor_models.html)
