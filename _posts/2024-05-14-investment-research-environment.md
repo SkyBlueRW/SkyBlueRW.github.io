@@ -9,7 +9,7 @@ tags: [tooling, research]
 
 The genesis of this endeavor sprouted a couple of years back when I found myself in various research projects, craving efficiency and scalability. The repetitive tasks of data cleansing and performance tracking began to weigh heavy, making me wonder: could there be a more streamlined approach?
 
-Of course, I didn't set out to develop a universally optimized system to fit all investment research needs. Each research project comes with its own unique demands, rendering such an ambition impractical, especially as a personal hoby. 
+Of course, I didn't set out to develop a universally optimized system to fit all investment research needs. Each research project comes with its own unique demands, rendering such an ambition impractical, especially as a personal hobby. 
 
 Instead, my aim was to create a lightweight version that distilled common elements across the diverse projects that gain my interest. The vision? A system where frequently used models, data sources, and update processes could be neatly organized into modules for easy reuse. Thus, when inspiration struck, I could swiftly translate it into a calculation unit leveraging existing tools, deploying it for historical data updates and ongoing performance monitoring—a typical iteration in a research project.
 
@@ -27,13 +27,13 @@ Following this train of thought, when integrating data from new sources, I would
 
 The culmination of such abstractions comprises the first two components of my research environment: the Data API and Libraries of Models and Tools. Together, these modules fulfill the initial half of my goal—enabling the reuse of previous code to accelerate the implementation of new ideas. Now, attention shifts to the latter half: applying relevant calculations to common scenarios (e.g., historical and ongoing monitoring) with an automated data update pipeline.
 
-Initially, this task seemed daunting. WWhat sort of data update pipeline could support all kinds of data processes, potentially spanning macroeconomic, accounting, and pricing data? Let alone for the steps of verifying the need for calculation, carrying on the calculation, logging and validatig? Soon I realized that regardless of the underlying models, most calculations could be abstracted into a series of units dependent on each other. These units are designed to identify timestamps or events for potential calculation, verify necessary conditions such as upstream data source availability, trigger the calculation if desired, and log the calculation's completeness and validation.
+Initially, this task seemed daunting. What sort of data update pipeline could support all kinds of data processes, potentially spanning macroeconomic, accounting, and pricing data? Let alone for the steps of verifying the need for calculation, carrying on the calculation, logging and validating? Soon I realized that regardless of the underlying models, most calculations could be abstracted into a series of units dependent on each other. These units are designed to identify timestamps or events for potential calculation, verify necessary conditions such as upstream data source availability, trigger the calculation if desired, and log the calculation's completeness and validation.
 
-### And More.. {#more}
+### And More... {#more}
 
 More or less, this is the investment research environment I've envisioned. 
 
-Over the past couple of years, I've dedicated intermittent time to developing this system. Gotta to say that there's a unique satisfaction in the development process, distinct from research. In research, the thrill often stems from understanding or finding a solution. In contrast, the satisfaction of development grows gradually. With each line of code, I inch closer to realizing this vision.
+Over the past couple of years, I've dedicated intermittent time to developing this system. Gotta say that there's a unique satisfaction in the development process, distinct from research. In research, the thrill often stems from understanding or finding a solution. In contrast, the satisfaction of development grows gradually. With each line of code, I inch closer to realizing this vision.
 
 This environment has proven invaluable in my research, saving a great deal of repetitive exercises and allowing me to focus on the more enjoyable aspects. For example, one specific instance of its application is in supporting bottom-up portfolio strategies.
 
@@ -41,9 +41,9 @@ This environment has proven invaluable in my research, saving a great deal of re
 
 In the Data API, diverse data sources are wrapped within standardized modules and functions to yield aligned outputs. Here, special attention is paid to avoid lookahead bias, ensuring data is used appropriately in historical simulations after its release. Additionally, common data cleaning and merging methods—such as accounting statement preprocessing and calendar handling—are incorporated to expedite further data manipulation and usage across diverse applications.
 
-Similarly, frequently used low-level calculations (e.g., numerical methods, statistical procedures) and high-level models (e.g., nowcasting, alpha model, portfolio construction models) are encapsulated within distinct packages under the Libraries section. Everything required in such a reseach environment is organized as mutually dependent calculation units with their calculation conditions congirued in the data update pipeline configuration. 
+Similarly, frequently used low-level calculations (e.g., numerical methods, statistical procedures) and high-level models (e.g., nowcasting, alpha model, portfolio construction models) are encapsulated within distinct packages under the Libraries section. Everything required in such a research environment is organized as mutually dependent calculation units with their calculation conditions configured in the data update pipeline configuration. 
 
-Up to this point, a fresh envrionemnt is ready to support the comming resaerch needs.
+Up to this point, a fresh environment is ready to support the coming research needs.
 
 Some of the packages developed in this effort for reference:
 

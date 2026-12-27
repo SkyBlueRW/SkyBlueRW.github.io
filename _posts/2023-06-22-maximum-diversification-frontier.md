@@ -6,23 +6,23 @@ tags: [asset-allocation, diversification]
 math: true
 ---
 
-  ### Introduction {#introduction}
+### Introduction {#introduction}
 
 
-In the previous blog post [The Conviction Pyramid of Portfolio Construction](/posts/pyramid-optimization/#risk), we embarked on an exploration on various portfolio construction methods, each tailored to different levels of market information availability. One such method we discussed (and I found very handy in quite some applications) is the Maximum Diversification (MD), which aims to maximize diversification in terms of correlation. It is a direct application of the notion diversification for efficient risk premium harvest and provides much more flexibility in integrating optimization constraints compared to its closely related couterpart Risk Parity (RP). 
+In the previous blog post [The Conviction Pyramid of Portfolio Construction](/posts/pyramid-optimization/#risk), we embarked on an exploration on various portfolio construction methods, each tailored to different levels of market information availability. One such method we discussed (and I found very handy in quite some applications) is the Maximum Diversification (MD), which aims to maximize diversification in terms of correlation. It is a direct application of the notion of diversification for efficient risk premium harvest and provides much more flexibility in integrating optimization constraints compared to its closely related counterpart Risk Parity (RP). 
 
 Expanding our exploration of MD, this blog post will take a closer look at its **application in strategic asset allocation**. We will examine the underlying assumption of consistent long-term balance between risk and return that underpins MD. More importantly, we will explore MD at various volatility targets to construct an achievable "Maximum Diversification Frontier" and examine its performance at major markets like US, Eurozone, Japan, and China.
 
-The resulting "Maximum Diversification Frontier" showcases an upward frontier, depicting the increasing realized risk and return at corresponding risk targets. Hence as a parrallel of the efficient frontier (probably also intersect at some points), I have the blog named as "Maximum Diversification Frontier". 
+The resulting "Maximum Diversification Frontier" showcases an upward frontier, depicting the increasing realized risk and return at corresponding risk targets. Hence as a parallel of the efficient frontier (probably also intersect at some points), I have the blog named as "Maximum Diversification Frontier". 
 
 ![MD Frontier](https://raw.githubusercontent.com/SkyBlueRW/SkyBlueRW.github.io/main/_posts/asset/MD_Frontier.png)
 
 
-### MD Portfolio: the theoretical underpings {#why}
+### MD Portfolio: the theoretical underpinnings {#why}
 
-#### Let's go for diversification ! {#subparagraph1}
+#### Let's go for diversification! {#subparagraph1}
 
-Diversification has long been regarded as a fundamental principle since the advent of modern portfolio theory. The renowned Nobel Prize laureate Harry Markowitz is reported to have said "diversification is the only free lunch" in investing. The prevailing belief is that in a rational market over long term, only non-diversifiable systematic risks (those covary with stochastic discount factor, consumption...etc) are rewarded with expected returns. Therefore, efficient diversification, which reduces idiosyncratic risk, is considered crucial for enhancing risk-adjusted returns (at least in an unconditional context without additional information).
+Diversification has long been regarded as a fundamental principle since the advent of modern portfolio theory. The renowned Nobel Prize laureate Harry Markowitz is reported to have said "diversification is the only free lunch" in investing. The prevailing belief is that in a rational market over long term, only non-diversifiable systematic risks (those that covary with stochastic discount factor, consumption...etc) are rewarded with expected returns. Therefore, efficient diversification, which reduces idiosyncratic risk, is considered crucial for enhancing risk-adjusted returns (at least in an unconditional context without additional information).
 
 In line with this concept, Maximum Diversification (MD) is introduced to exploit the imperfect correlations among securities within the investment universe. More formally, MD seeks to maximize the diversification ratio, which is defined as the weighted average volatility over the portfolio volatility. In cases where all securities move in perfect harmony, this ratio can reach a maximum value of 1. 
 
@@ -35,10 +35,10 @@ $$
 
 By targeting the diversification ratio as the optimization objective, MD overweights securities that exhibit low correlations with others, resulting in a straightforward and intuitive implementation of the diversification principle.
 
-#### The optimal assmuption of risk return consistency? {#subparagraph2}
+#### The optimal assumption of risk return consistency? {#subparagraph2}
 
 
-Is there any further rationale behind MD beyond its direct implementation of diversification? Absolutely! Particularly in the context of strategic asset allocation. In our previous [discusion](/posts/pyramid-optimization/#risk), we observed that for a portfolio to be MD, the following conditions must hold for every pair of securities within the portfolio:
+Is there any further rationale behind MD beyond its direct implementation of diversification? Absolutely! Particularly in the context of strategic asset allocation. In our previous [discussion](/posts/pyramid-optimization/#risk), we observed that for a portfolio to be MD, the following conditions must hold for every pair of securities within the portfolio:
 
 $$
 \begin{aligned}
@@ -46,7 +46,7 @@ $$
 \end{aligned}
 $$
 
-As a contrast, the maximum sharpe ratio portfolio requires the following conditions
+As a contrast, the maximum Sharpe ratio portfolio requires the following conditions
 
 $$
 \begin{aligned}
@@ -56,7 +56,7 @@ $$
 
 Combining the two, we can see that MD is essentially equivalent to the Maximum Sharpe Ratio portfolio if the expected return is linearly proportional to volatility for every security in the investment universe. With MD, we've touched the holy grail (at least in some degree)!
 
-This balance relationship between return and volatility is not some crazy illution within asset classes. While there is not a definitive conclusion if asset classes should share the same sharpe ratio. The assumption that asset classes have comparable return volatility ratio is generally recogonized as sound, making MD a reasonable choice in asset allocation. 
+This balance relationship between return and volatility is not some crazy illusion within asset classes. While there is not a definitive conclusion if asset classes should share the same Sharpe ratio. The assumption that asset classes have comparable return volatility ratio is generally recognized as sound, making MD a reasonable choice in asset allocation. 
 
 Asset classes (equity, fixed income, commodity, etc ...) are generally represented as well diversified portfolios. Over the long term, investors tend to flock to asset classes with extraordinary returns compared to their volatility, as they seek risk-adjusted returns. This influx of capital drives up the price of the asset class, thereby reducing its risk-adjusted return to a comparable level with other asset classes.
 
@@ -72,7 +72,7 @@ It also aligns with the long term capital market expectation forecast from insti
 
 *Source: [www.blackrock.com](https://www.blackrock.com/institutions/en-us/insights/charts/capital-market-assumptions)*
 
-In both cases, asset classes cluster around a straight line,  indicating that they share a comparable return-to-volatility ratio.
+In both cases, asset classes cluster around a straight line, indicating that they share a comparable return-to-volatility ratio.
 
 #### The frontier part {#subparagraph3}
 
@@ -82,13 +82,13 @@ It stems from the remarkable flexibility of MD optimization. Within any feasible
 
 Among these constraints, the volatility target aligns particularly well with MD optimization. This portfolio construction approach is rooted in the idea of first positioning ourselves within the realm of acceptable risk and then effectively utilizing that risk through diversification.
 
-By applying MD optimization with volatility targets, we can generate a set of well-diversified portfolios for any given volatility target, thereby forming a "Maximum Diversification Frontier," as demonstrated in the chart at the beginning of the blog post. From my perspective, this frontier offers tremendous convenience in providing a comprehensive range of options that can align with the utility function of client or specific product madates
+By applying MD optimization with volatility targets, we can generate a set of well-diversified portfolios for any given volatility target, thereby forming a "Maximum Diversification Frontier," as demonstrated in the chart at the beginning of the blog post. From my perspective, this frontier offers tremendous convenience in providing a comprehensive range of options that can align with the utility function of client or specific product mandates.
 
 ### How's the performance for the past decade {#perf}
 
 Let's examine the performance of such an idea in the markets of US, Eurozone, Japan and China.
 
-In the following bactkest analysis, market value weighted equity indexes, aggreagate bond indexes and commodity indexes from S&P are used to represent each asset class. All index levels are stated in the local currencies in corresponding markets to avoid FX turbulence. 
+In the following backtest analysis, market value weighted equity indexes, aggregate bond indexes and commodity indexes from S&P are used to represent each asset class. All index levels are stated in the local currencies in corresponding markets to avoid FX turbulence. 
 
 It is worth mentioning that these indexes are selected because their return data is freely available on S&P's [website](https://www.spglobal.com/spdji/en/index-family/equity/). However, it is unfortunate that their data covers only the past decade, which, from the perspective of strategic asset allocation, can be considered a relatively short period. Nevertheless, we can still provide a concise overview of the idea.
 
@@ -99,7 +99,7 @@ $$
 \begin{aligned}
 Max_{w} & \dfrac{w^T \sigma}{\sqrt{w^T \Sigma w}} \\
 w & > 0 \\
-w^T 1 &<= 1 \\
+w^T 1 &\leq 1 \\
 \sqrt{w^T \Sigma w} & = \sigma_{target}
 \end{aligned}
 $$
@@ -110,7 +110,7 @@ The final results of all backtests are displayed in the chart at the beginning o
 
 1. The volatility target effectively constrains the volatility of all portfolios close to their respective volatility targets (If we look for 6% of volatility, we get 6% realized volatility). By utilizing only local information during each rebalancing, we are able to manage long-term volatility effectively. This outcome can likely be attributed to the clustering and long-term mean reversion characteristics that are prevalent in volatility.
 
-2. As we increase other volatilityu target, the final expected return also exhibits a relatively stable growth pattern along with the realized volatility. In my view, this indirectly indicates that risk is being utilized efficiently. Each additional level of risk taken has the potential to yield further rewards.
+2. As we increase the volatility target, the final expected return also exhibits a relatively stable growth pattern along with the realized volatility. In my view, this indirectly indicates that risk is being utilized efficiently. Each additional level of risk taken has the potential to yield further rewards.
 
 
 In my perspective, the MD approach with risk targets serves as an exceptional foundation for asset allocation, especially suited for Asset Only investors who don't have stringent constraints regarding matching durations or cash flows. This approach allows us to position ourselves at the desired risk level and efficiently utilize risk through diversification.

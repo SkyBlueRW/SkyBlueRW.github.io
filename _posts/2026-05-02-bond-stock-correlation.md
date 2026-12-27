@@ -15,26 +15,26 @@ But none of this is taken for granted. Since the pandemic, stock-bond correlatio
 ### A Mental Model {#model}
 
 
-There is no shortage of well established models for estimating correlation. DCC-GARCH decomposes the covariance matrix to volatility and correlation for their respective dynamics. Regime switching and hierarchical clustering models try to capture a nonlinear aspect of the association. Even a plain rolling sample correlation works reasonably well for its slow moving nature. But when I want to actually make sense of stock-bond correlation, the mental model I keep coming back to is from Ilmanen's 2003 paper.
+There is no shortage of well-established models for estimating correlation. DCC-GARCH decomposes the covariance matrix into volatility and correlation for their respective dynamics. Regime switching and hierarchical clustering models try to capture a nonlinear aspect of the association. Even a plain rolling sample correlation works reasonably well for its slow moving nature. But when I want to actually make sense of stock-bond correlation, the mental model I keep coming back to is from Ilmanen's 2003 paper.
 
 The model starts from a surprisingly simple and intuitive place: the discounted cash flow pricing. Both stocks and bonds, like any other asset, are priced as the expected present value of their future cash flows. Naturally, the crux of stock-bond correlation comes down to what stocks and bonds share and what they don't in their cash flows and discount rates. 
 
-With a bit of simplification, a bond pays fixed coupon (C) while a stock pays a stream of uncertain dividends (D) that varies with economic growth (G). On the discounted rate side, stock and bond share a bond yield part (Y) while sotck also carries its unique equity risk premium (ERP).
+With a bit of simplification, a bond pays a fixed coupon (C) while a stock pays a stream of uncertain dividends (D) that varies with economic growth (G). On the discount rate side, stock and bond share a bond yield part (Y) while stock also carries its unique equity risk premium (ERP).
 
 $$
 \begin{aligned}
 P_{\text{stock}} &= E[\sum_{t=1}^{\infty} (\dfrac{1+G}{1 + Y_t + \text{ERP}_t})^t D] \\
-P_{Bond} &= E[\sum_{t=1}^T \dfrac{C}{(1+Y_t)^t} + \dfrac{100}{(1+Y_T)^T}]
+P_{\text{bond}} &= E[\sum_{t=1}^T \dfrac{C}{(1+Y_t)^t} + \dfrac{100}{(1+Y_T)^T}]
 \end{aligned}
 $$
 
 Now things become much clearer. The shared yield Y sits in both denominators, moving stock and bond prices in the same direction. That's what pushes correlation up. The other two pieces, growth G and the equity risk premium ERP, only show up in the stock formula. When G or ERP moves, stock and bond prices start to decouple, pushing correlation down.
 
-The analysis would have ended neatly here if all these variables were exogenous and independent. But they're not. There are probably no variables more endogenous than bond yield and equity risk premium, since the concepts come directly from valuation itself. Bond yield also co-moves with economic growth through channels like monetary policy, long term growth expectation and financial conditions. To go further, Ilmanen (2003) takes the analysis one level deeper, to two more fundamental drivers: growth and inflation.
+The analysis would have ended neatly here if all these variables were exogenous and independent. But they're not. There are probably no variables more endogenous than bond yield and equity risk premium, since the concepts come directly from valuation itself. Bond yield also co-moves with economic growth through channels like monetary policy, long-term growth expectation and financial conditions. To go further, Ilmanen (2003) takes the analysis one level deeper, to two more fundamental drivers: growth and inflation.
 
 Inflation builds into the bond yield Y directly. When inflation rises, Y rises, and the discount rate goes up for both stocks and bonds. Both prices fall together. So at times when inflation is the focus of the market, stock and bond prices tend to move in the same direction, which means high correlation. On the other hand, growth works differently. Better growth lifts stock prices by raising expected dividends D. But it also lifts Y through monetary policy and long-term rate expectations, which hurts bond prices. So growth pushes stocks up and bonds down at the same time. At times when growth is the dominant story, stock and bond prices tend to decouple, and correlation falls.
 
-### Putting it to work: 3 regimes of history {#regimes}
+### Putting It to Work: 3 Regimes of History {#regimes}
 
 
 A straightforward and intuitive mental model! What's even better, it turns out to explain a lot of what has happened and what's happening now.
@@ -47,9 +47,9 @@ Things flipped again in the 2020s, triggered initially by the pandemic and susta
 
 In a following paper "A Changing Stock-Bond Correlation", Brixton, Ilmanen et al. (2023) quantify this story by splitting the 1972 to 2022 history into growth and inflation regimes. The pattern is clear: inflation news moves stocks and bonds in the same direction, while growth news pushes them apart. They formalize this in a regression with three variables: growth volatility, inflation volatility, and the correlation between growth and inflation news. The model captures around 70% of the variation in US stock-bond correlation, with similar results across major developed markets.
 
-![Image of Pyramid](https://raw.githubusercontent.com/SkyBlueRW/SkyBlueRW.github.io/refs/heads/main/_posts/asset/bond_stock_correlation_scenarios.png)
+![Stock-bond correlation across growth and inflation regimes](https://raw.githubusercontent.com/SkyBlueRW/SkyBlueRW.github.io/refs/heads/main/_posts/asset/bond_stock_correlation_scenarios.png)
 
-*Brixton, Ilmanen etc (2023): A Changing Stock-Bond Correlation*
+*Brixton, Ilmanen et al. (2023): A Changing Stock-Bond Correlation*
 
 
 ### A Little More {#more}
@@ -70,13 +70,13 @@ g &= \text{real growth} + \text{expected inflation}
 \end{aligned}
 $$
 
-A lot more structures can be added like this, though they trade off some of its simplicity as a cost. Though it's still good to have the option to get the version that matchs the taks at hand.
+A lot more structures can be added like this, though they trade off some of its simplicity as a cost. Though it's still good to have the option to get the version that matches the task at hand.
 
-### Closing Marks {#close}
+### Closing Remarks {#close}
 
 
 Finally, I'd like to come back to the original mental model for a proper close. Standing where we are now, it's interesting to see a framework laid out in 2003 explains why correlation had just turned negative, and still works well two decades later when correlation flipped back positive after 2020. The same mechanism, two opposite regimes. Let's take this mental model with us and watch what comes next, and see whether the negative correlation of the 2000s and 2010s turns out to have been a rare anomaly as some believed, or whether another regime change is coming sooner than we expect.
 
-### Reference {#ref}
+### References {#ref}
 - Antti Ilmanen (2003): Stock-Bond Correlation
-- Brixton, Ilmanen et al (2023): A Changing Stock-Bond Correlation
+- Brixton, Ilmanen et al. (2023): A Changing Stock-Bond Correlation
